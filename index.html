@@ -433,13 +433,28 @@
 
     .contact-links {
       display: flex;
-      gap: 2rem;
-      font-size: 1.15rem;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+      font-size: 1.05rem;
     }
 
     .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-weight: 500;
       color: var(--text-primary);
+    }
+
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     /* -----------------------------------------
@@ -798,10 +813,22 @@
             If you run a small or mid-size business drowning in operational chaos, or need a builder who writes code to solve real-world problems—let's talk.
           </p>
           <div class="contact-links">
-            <a href="mailto:adil@adilbinav.com">adil@adilbinav.com</a>
-            <a href="mailto:adiladil02360@gmail.com">adiladil02360@gmail.com</a>
-            <a href="https://adilbinav.com" target="_blank" rel="noopener noreferrer">adilbinav.com</a>
-            <a href="https://www.linkedin.com/in/adilbinav321/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+            <a href="mailto:adil@adilbinav.com">
+              <svg viewBox="0 0 24 24" class="contact-icon" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>adil@adilbinav.com</span>
+            </a>
+            <a href="mailto:adiladil02360@gmail.com">
+              <svg viewBox="0 0 24 24" class="contact-icon" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>adiladil02360@gmail.com</span>
+            </a>
+            <a href="https://adilbinav.com" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" class="contact-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"></path></svg>
+              <span>adilbinav.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/adilbinav321/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" class="contact-icon" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
       </section>
