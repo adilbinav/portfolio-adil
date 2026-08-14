@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Adil | Systems Builder & Software Engineer</title>
+  <meta name="description" content="I find what's broken inside a business and build the system that fixes it — using code, no-code, and AI. Portfolio of Adil, Junior Software Engineer and Generalist Operator.">
+  <link rel="canonical" href="https://portfolio.adilbinav.com">
+  
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adil | Systems Builder & Software Engineer">
+  <meta property="og:description" content="I find what's broken inside a business and build the system that fixes it. Generalist operator and builder.">
+  <meta property="og:url" content="https://portfolio.adilbinav.com">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* -----------------------------------------
+       CSS VARIABLES & THEMES
+       ----------------------------------------- */
+    :root {
+      /* Light Theme (Warm Minimalist) */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      
+      --bg-color: #FAF8F5;
+      --bg-alt: #F3ECE3;
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --text-tertiary: #78716C;
+      --divider: #E7E5E4;
+      --accent: #292524;
+      --accent-hover: #57534E;
+      --selection: #E7E5E4;
+      
+      --max-width: 680px;
+      --transition-duration: 0.3s;
+    }
+
+    html.dark {
+      /* Dark Theme (Warm Charcoal) */
+      --bg-color: #121110;
+      --bg-alt: #1E1C1B;
+      --text-primary: #F5F5F4;
+      --text-secondary: #D6D3D1;
+      --text-tertiary: #A8A29E;
+      --divider: #2E2C2A;
+      --accent: #F5F5F4;
+      --accent-hover: #D6D3D1;
+      --selection: #2E2C2A;
+    }
+
+    /* -----------------------------------------
+       RESET & BASE STYLES
+       ----------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      transition: background-color var(--transition-duration) ease, color var(--transition-duration) ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--selection);
+      color: var(--text-primary);
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.1;
+      transition: color var(--transition-duration) ease;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 1px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      border-color: var(--text-primary);
+    }
+
+    ul {
+      list-style-type: none;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--divider);
+      margin: 4rem 0;
+      transition: border-color var(--transition-duration) ease;
+    }
+
+    /* -----------------------------------------
+       LAYOUT COMPONENTS
+       ----------------------------------------- */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 8rem 1.5rem;
+    }
+
+    /* -----------------------------------------
+       UTILITY CLASSES
+       ----------------------------------------- */
+    .text-serif {
+      font-family: var(--font-serif);
+    }
+    
+    .text-italic {
+      font-style: italic;
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.5rem;
+      background-color: var(--bg-alt);
+      color: var(--text-secondary);
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      transition: background-color var(--transition-duration) ease, color var(--transition-duration) ease;
+    }
+
+    /* -----------------------------------------
+       NAVIGATION & HEADER
+       ----------------------------------------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 400;
+      font-family: var(--font-serif);
+      color: var(--text-primary);
+      border: none;
+      padding: 0;
+    }
+
+    .logo:hover {
+      color: var(--text-primary);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--text-tertiary);
+      border: none;
+      padding: 0;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color var(--transition-duration) ease;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* -----------------------------------------
+       ABOVE THE FOLD / INTRO
+       ----------------------------------------- */
+    .hero {
+      margin-bottom: 5rem;
+    }
+
+    .hero-title-group {
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title-meta {
+      font-size: 1.15rem;
+      color: var(--text-tertiary);
+      font-style: italic;
+      font-family: var(--font-serif);
+    }
+
+    .positioning-statement {
+      font-size: 1.85rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+      border-left: 2px solid var(--text-primary);
+      padding-left: 1.5rem;
+    }
+
+    /* -----------------------------------------
+       PHOTO FRAME (MINIMALIST)
+       ----------------------------------------- */
+    .photo-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      border-radius: 4px;
+      margin: 0 auto 4rem auto;
+      transition: border-color var(--transition-duration) ease;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* -----------------------------------------
+       SECTIONS GENERAL
+       ----------------------------------------- */
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex-grow: 1;
+      height: 1px;
+      background-color: var(--divider);
+    }
+
+    /* -----------------------------------------
+       HOOK & STORY
+       ----------------------------------------- */
+    .hook-text {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+      font-family: var(--font-serif);
+    }
+
+    .story-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* -----------------------------------------
+       PROJECTS
+       ----------------------------------------- */
+    .project-card {
+      margin-bottom: 4.5rem;
+    }
+
+    .project-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .project-title {
+      font-size: 1.9rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .project-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      border-left: 1px solid var(--divider);
+      padding-left: 1.25rem;
+      margin-left: 0.2rem;
+      transition: border-color var(--transition-duration) ease;
+    }
+
+    .project-block {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1rem;
+    }
+
+    .project-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      padding-top: 0.2rem;
+    }
+
+    .project-content {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .project-content strong {
+      color: var(--text-primary);
+    }
+
+    /* -----------------------------------------
+       TOOLS & SKILLS
+       ----------------------------------------- */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 480px) {
+      .tools-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .tool-category {
+      border: 1px solid var(--divider);
+      padding: 1.5rem;
+      border-radius: 4px;
+      background-color: var(--bg-alt);
+      transition: border-color var(--transition-duration) ease, background-color var(--transition-duration) ease;
+    }
+
+    .tool-category h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tool-category p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* -----------------------------------------
+       WRITING
+       ----------------------------------------- */
+    .writing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .writing-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .writing-item p {
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .writing-item a {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* -----------------------------------------
+       CONTACT
+       ----------------------------------------- */
+    .contact-content {
+      margin-bottom: 3rem;
+    }
+
+    .contact-pitch {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      font-family: var(--font-serif);
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.15rem;
+    }
+
+    .contact-links a {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* -----------------------------------------
+       FOOTER
+       ----------------------------------------- */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      border-top: 1px solid var(--divider);
+      padding-top: 2rem;
+      transition: border-color var(--transition-duration) ease;
+    }
+
+    /* -----------------------------------------
+       RESPONSIVE ADJUSTMENTS
+       ----------------------------------------- */
+    @media (max-width: 600px) {
+      body {
+        font-size: 1rem;
+      }
+      
+      .container {
+        padding-top: 2rem;
+      }
+
+      header {
+        margin-bottom: 3.5rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .positioning-statement {
+        font-size: 1.5rem;
+        padding-left: 1rem;
+      }
+
+      .project-block {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .project-label {
+        font-size: 0.7rem;
+      }
+
+      .project-details {
+        padding-left: 1rem;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header>
+      <a href="#" class="logo">Adil</a>
+      <nav>
+        <ul>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#projects">Work</a></li>
+          <li><a href="#tools">Stack</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+        <span id="theme-toggle-text">Dark Mode</span>
+      </button>
+    </header>
+
+    <main>
+      
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-title-group">
+          <h1>Adil</h1>
+          <div class="hero-title-meta">Junior Software Engineer / Systems Builder</div>
+        </div>
+        <blockquote class="positioning-statement">
+          "I find what's broken inside a business and build the system that fixes it — using code, no-code, and AI. I've done it at every place I've been."
+        </blockquote>
+      </section>
+
+      <!-- PHOTO FRAME -->
+      <div class="photo-frame">
+        <img src="profile.png" alt="Adil">
+      </div>
+
+      <!-- STORY & HOOK -->
+      <section id="story">
+        <h2 class="section-title">01. The Story</h2>
+        <div class="hook-text">
+          I don't wait for specs, and I don't wait for permission. If a business is drowning in manual work, running operations on WhatsApp, or copy-pasting data between spreadsheets, I build the infrastructure to stop it. I use whatever tool fits the job—whether that's React Native, Next.js, Apps Script, or AI automation.
+        </div>
+        <div class="story-text">
+          <p>My background is in Physics. After graduating, I took a year off and ended up in a sales role (BDA) at Handy Squad, a facility management company. I had zero plans to work in tech.</p>
+          <p>But I couldn't ignore the broken systems around me.</p>
+          <p>I started writing scripts and building tools to automate our chaotic daily operations. First for myself, then for my team, and eventually for the whole company. The company noticed, moved me to operations, and eventually gave me the title <em>Junior Software Engineer</em>—simply because there wasn't a job title for "the guy who builds systems so we don't drown."</p>
+          <p>Today, I serve as a generalist operator and builder. I learn what the problem requires, not what a curriculum dictates. I also support the Two-Thirds Community Foundation on tech decisions and developing their digital systems for coastal fishing communities in Kerala.</p>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h2 class="section-title">02. Selected Work</h2>
+
+        <!-- Project 1: Handy Squad -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Handy Squad Coordination System</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Operational Infrastructure</span>
+              <span class="badge-tag">Solo Builder</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">The entire field operations ran on WhatsApp messages. Technicians got jobs via WhatsApp, updated status on WhatsApp, and office staff manually re-entered everything into scattered spreadsheets. It took four full-time people just to manage scheduling.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">A unified operational hub using Google Sheets, Apps Script, and AppSheet. Sales staff enter details once; the scheduling team gets automated email alerts; technicians receive structured mobile job cards; and status updates flow back to a central, structured database.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content"><strong>Reduced the coordination team from 4 people to 2.</strong> Eliminated manual WhatsApp logs. Management gained unified data lookup for the first time. The system is still running today.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Lead Follow-Up Tracker -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Lead Follow-Up Tracker</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Personal Tool &rarr; Team Adoption</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">Our CRM had no reminder system. Everything was tracked in paper notebooks. I kept forgetting follow-ups—if a customer said "call back in two days," it was easily lost.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">An automated reminder system using Google Sheets and Apps Script that sends notifications for scheduled follow-ups at the exact time they are due.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content"><strong>My follow-up rate improved instantly.</strong> Colleagues noticed, requested access, and adopted the tool organically across the team.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Employee Break Time Tracker -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Employee Break Time Tracker</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Operational Utility</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">A temporary operational bottleneck emerged where employee break times needed tracking to manage coverage. There was no simple system available.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">A minimal check-in/check-out utility using Google Sheets.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content">Used for 1-2 months. Behavior corrected, the issue was resolved, and the system was retired. <strong>I consider this the best outcome</strong>—a tool that solved the problem and made itself unnecessary.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: HR Notification System -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">HR Notification System</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Automation</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">HR spent hours manually tracking and remembering employee birthdays, work anniversaries, and performance evaluation cycles.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">An Apps Script automation that scans employee records and sends HR automated, timely alerts for milestones and evaluation dates.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content"><strong>Completely removed the administrative tracking burden</strong> from HR.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: Two-Thirds Community Foundation -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Two-Thirds Community Foundation Systems</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Non-Profit</span>
+              <span class="badge-tag">Tech Advisor & Developer</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">An NGO focused on coastal fishing communities in Kerala had no technical systems, workflow, or online presence.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">Designed and built their complete website (Next.js converted to WordPress) and support the organization on tech decisions and development of their systems. Every word on the website reflects the editorial philosophy framing coastal fishing communities as knowledge holders, not aid recipients.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content"><strong>Established a professional digital footprint</strong> and laid the groundwork for their operational tools.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: Savrae -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Savrae &mdash; Physics Lab Platform</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">Open Source EdTech</span>
+              <span class="badge-tag">Next.js / KaTeX</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">Physics lab experiments and resources are rarely accessible online in structured, easy-to-use formats for students in Kerala.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">A free reference web platform built on Next.js (hosted on Vercel) featuring KaTeX math rendering, interactive observation tables, and SVG diagrams. Populating content with a colleague completing an MSc in Physics.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Impact</div>
+              <div class="project-content"><strong>Platform is live and in active use.</strong> Holding potential to pivot into a SaaS model for schools and coaching institutes in Kerala.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 7: Personal OS -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">Personal Operating System</h3>
+            <div class="project-meta-row">
+              <span class="badge-tag">In Progress</span>
+              <span class="badge-tag">React Native / Supabase</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="project-block">
+              <div class="project-label">Problem</div>
+              <div class="project-content">Managing health, finance, food, reading, and habits across separate apps leads to fragmented tracking and manual overhead.</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Built</div>
+              <div class="project-content">Currently developing a unified life operating system in React Native with a Supabase backend. Designed so a single entry feeds multiple systems (e.g., logging a meal updates food logs and budget simultaneously).</div>
+            </div>
+            <div class="project-block">
+              <div class="project-label">Status</div>
+              <div class="project-content">Currently in <strong>specifications and design stage</strong>, with active repository development.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TOOLS & SKILLS -->
+      <section id="tools">
+        <h2 class="section-title">03. The Stack</h2>
+        <div class="tools-grid">
+          
+          <div class="tool-category">
+            <h3>I build with:</h3>
+            <p>React Native, Next.js, Google Sheets, Apps Script, AppSheet, Supabase, WordPress.</p>
+          </div>
+          
+          <div class="tool-category">
+            <h3>I understand:</h3>
+            <p>Python, SQL, PostgreSQL, AWS basics.</p>
+          </div>
+          
+          <div class="tool-category">
+            <h3>I use AI:</h3>
+            <p>As a core collaborator. Prompt engineering, AI-assisted development, and workflow automation. I don't use AI as a shortcut, but as a technical multiplier.</p>
+          </div>
+          
+          <div class="tool-category">
+            <h3>I learn:</h3>
+            <p>Continuously and dynamically. I don't follow rigid curriculums; I learn whatever language, framework, or tooling is required to build the fix for the problem at hand.</p>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- WRITING -->
+      <section id="writing">
+        <h2 class="section-title">04. Writing</h2>
+        <div class="writing-list">
+          
+          <div class="writing-item">
+            <h3>"Can't Break Me" &mdash; Book on Stoicism</h3>
+            <p>Published a 95-page volume focusing on practical Stoicism, resilience, and operational discipline under pressure.</p>
+            <a href="https://www.amazon.com" target="_blank" rel="noopener noreferrer">View on Amazon Kindle &rarr;</a>
+          </div>
+
+          <div class="writing-item">
+            <h3>LinkedIn Essays</h3>
+            <p>I write regularly on systems thinking, human behavior, and the subtle operational patterns hidden inside small businesses.</p>
+            <a href="https://linkedin.com/in/adilbinav" target="_blank" rel="noopener noreferrer">Read Essays on LinkedIn &rarr;</a>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2 class="section-title">05. Connection</h2>
+        <div class="contact-content">
+          <p class="contact-pitch">
+            If you run a small or mid-size business drowning in operational chaos, or need a builder who writes code to solve real-world problems—let's talk.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:contact@adilbinav.com">contact@adilbinav.com</a>
+            <a href="https://linkedin.com/in/adilbinav" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>&copy; <span id="year"></span> Adil. All rights reserved.</span>
+      <span>portfolio.adilbinav.com</span>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Set Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark Mode Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleText = document.getElementById('theme-toggle-text');
+    
+    // Check local storage or system preference
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      document.documentElement.classList.add('dark');
+      themeToggleText.textContent = 'Light Mode';
+    } else {
+      document.documentElement.classList.remove('dark');
+      themeToggleText.textContent = 'Dark Mode';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeToggleText.textContent = 'Dark Mode';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggleText.textContent = 'Light Mode';
+      }
+    });
+  </script>
+</body>
+</html>
