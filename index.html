@@ -44,16 +44,16 @@
     }
 
     html.dark {
-      /* Dark Theme (Warm Charcoal) */
-      --bg-color: #121110;
-      --bg-alt: #1E1C1B;
+      /* Dark Theme (Matches Image Background) */
+      --bg-color: #0c0b0a;
+      --bg-alt: #161413;
       --text-primary: #F5F5F4;
       --text-secondary: #D6D3D1;
       --text-tertiary: #A8A29E;
-      --divider: #2E2C2A;
+      --divider: #24211f;
       --accent: #F5F5F4;
       --accent-hover: #D6D3D1;
-      --selection: #2E2C2A;
+      --selection: #24211f;
     }
 
     /* -----------------------------------------
@@ -216,6 +216,15 @@
        ----------------------------------------- */
     .hero {
       margin-bottom: 5rem;
+      background-image: linear-gradient(to right, rgba(12, 11, 10, 0.95) 45%, rgba(12, 11, 10, 0.1) 100%), url('profile.png');
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
+      background-color: #0c0b0a;
+      padding: 4rem 3rem;
+      border-radius: 6px;
+      color: #F5F5F4;
+      transition: background-color var(--transition-duration) ease;
     }
 
     .hero-title-group {
@@ -226,11 +235,12 @@
       font-size: 4rem;
       margin-bottom: 0.25rem;
       letter-spacing: -0.02em;
+      color: #F5F5F4;
     }
 
     .hero-title-meta {
       font-size: 1.15rem;
-      color: var(--text-tertiary);
+      color: #A8A29E;
       font-style: italic;
       font-family: var(--font-serif);
     }
@@ -238,33 +248,13 @@
     .positioning-statement {
       font-size: 1.85rem;
       line-height: 1.35;
-      color: var(--text-primary);
+      color: #F5F5F4;
       font-family: var(--font-serif);
-      margin-bottom: 2rem;
+      margin-bottom: 0;
       letter-spacing: -0.01em;
-      border-left: 2px solid var(--text-primary);
+      border-left: 2px solid #F5F5F4;
       padding-left: 1.5rem;
-    }
-
-    /* -----------------------------------------
-       PHOTO FRAME (MINIMALIST)
-       ----------------------------------------- */
-    .photo-frame {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 1 / 1;
-      border: 1px solid var(--divider);
-      overflow: hidden;
-      border-radius: 4px;
-      margin: 0 auto 4rem auto;
-      transition: border-color var(--transition-duration) ease;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      max-width: 480px;
     }
 
     /* -----------------------------------------
@@ -482,6 +472,12 @@
         margin-bottom: 3.5rem;
       }
 
+      .hero {
+        padding: 3rem 1.5rem;
+        background-image: linear-gradient(to bottom, rgba(12, 11, 10, 0.9) 30%, rgba(12, 11, 10, 0.95) 100%), url('profile.png');
+        background-position: center;
+      }
+
       .hero h1 {
         font-size: 3rem;
       }
@@ -489,6 +485,7 @@
       .positioning-statement {
         font-size: 1.5rem;
         padding-left: 1rem;
+        max-width: 100%;
       }
 
       .project-block {
@@ -551,10 +548,7 @@
         </blockquote>
       </section>
 
-      <!-- PHOTO FRAME -->
-      <div class="photo-frame">
-        <img src="profile.png" alt="Adil">
-      </div>
+
 
       <!-- STORY & HOOK -->
       <section id="story">
