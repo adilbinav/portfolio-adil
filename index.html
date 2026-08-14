@@ -458,6 +458,131 @@
     }
 
     /* -----------------------------------------
+       COLLAPSIBLE PROJECTS ACCORDION
+       ----------------------------------------- */
+    .project-card {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--divider);
+      padding-bottom: 2.5rem;
+      transition: border-color var(--transition-duration) ease;
+    }
+
+    .project-header {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      user-select: none;
+    }
+
+    .project-header-text {
+      flex-grow: 1;
+    }
+
+    .project-toggle-icon {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--text-tertiary);
+      margin-left: 1.5rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+      line-height: 1;
+      transform: rotate(45deg);
+      user-select: none;
+    }
+
+    .project-header:hover .project-toggle-icon {
+      color: var(--text-primary);
+    }
+
+    .project-details {
+      max-height: 1000px;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease, margin-top 0.3s ease;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    .project-card.collapsed .project-details {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .project-card.collapsed .project-toggle-icon {
+      transform: rotate(0deg);
+    }
+
+    /* -----------------------------------------
+       MOBILE HAMBURGER MENU
+       ----------------------------------------- */
+    .menu-toggle-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 100;
+      border-radius: 4px;
+      transition: background-color var(--transition-duration) ease;
+    }
+
+    .menu-toggle-btn:hover {
+      background-color: var(--bg-alt);
+    }
+
+    .menu-icon-bar {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--text-primary);
+      transition: transform var(--transition-duration) ease, opacity var(--transition-duration) ease, background-color var(--transition-duration) ease;
+    }
+
+    @media (max-width: 600px) {
+      .menu-toggle-btn {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--bg-color);
+        border-left: 1px solid var(--divider);
+        padding: 6rem 2rem 2rem 2rem;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color var(--transition-duration) ease, border-color var(--transition-duration) ease;
+        z-index: 90;
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 2rem;
+        font-size: 1.2rem;
+      }
+
+      .menu-toggle-btn.active .menu-icon-bar:nth-child(1) {
+        transform: translateY(4px) rotate(45deg);
+      }
+      .menu-toggle-btn.active .menu-icon-bar:nth-child(2) {
+        transform: translateY(-4px) rotate(-45deg);
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+    }
+
+    /* -----------------------------------------
        FOOTER
        ----------------------------------------- */
     footer {
@@ -536,7 +661,16 @@
     <!-- HEADER -->
     <header>
       <a href="#" class="logo">Adil</a>
-      <nav>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span id="theme-toggle-text">Dark Mode</span>
+        </button>
+        <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span class="menu-icon-bar"></span>
+          <span class="menu-icon-bar"></span>
+        </button>
+      </div>
+      <nav id="nav-menu">
         <ul>
           <li><a href="#story">Story</a></li>
           <li><a href="#projects">Work</a></li>
@@ -545,9 +679,6 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
-        <span id="theme-toggle-text">Dark Mode</span>
-      </button>
     </header>
 
     <main>
@@ -586,11 +717,14 @@
         <!-- Project 1: Handy Squad -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Handy Squad Coordination System</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Operational Infrastructure</span>
-              <span class="badge-tag">Solo Builder</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Handy Squad Coordination System</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Operational Infrastructure</span>
+                <span class="badge-tag">Solo Builder</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -611,10 +745,13 @@
         <!-- Project 2: Lead Follow-Up Tracker -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Lead Follow-Up Tracker</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Personal Tool &rarr; Team Adoption</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Lead Follow-Up Tracker</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Personal Tool &rarr; Team Adoption</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -635,10 +772,13 @@
         <!-- Project 3: Employee Break Time Tracker -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Employee Break Time Tracker</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Operational Utility</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Employee Break Time Tracker</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Operational Utility</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -659,10 +799,13 @@
         <!-- Project 4: HR Notification System -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">HR Notification System</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Automation</span>
+            <div class="project-header-text">
+              <h3 class="project-title">HR Notification System</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Automation</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -683,11 +826,14 @@
         <!-- Project 5: Two-Thirds Community Foundation -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Two-Thirds Community Foundation Systems</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Non-Profit</span>
-              <span class="badge-tag">Tech Advisor & Developer</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Two-Thirds Community Foundation Systems</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Non-Profit</span>
+                <span class="badge-tag">Tech Advisor & Developer</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -708,11 +854,14 @@
         <!-- Project 6: Savrae -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Savrae &mdash; Physics Lab Platform</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">Open Source EdTech</span>
-              <span class="badge-tag">Next.js / KaTeX</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Savrae &mdash; Physics Lab Platform</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">Open Source EdTech</span>
+                <span class="badge-tag">Next.js / KaTeX</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -733,11 +882,14 @@
         <!-- Project 7: Personal OS -->
         <div class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Personal Operating System</h3>
-            <div class="project-meta-row">
-              <span class="badge-tag">In Progress</span>
-              <span class="badge-tag">React Native / Supabase</span>
+            <div class="project-header-text">
+              <h3 class="project-title">Personal Operating System</h3>
+              <div class="project-meta-row">
+                <span class="badge-tag">In Progress</span>
+                <span class="badge-tag">React Native / Supabase</span>
+              </div>
             </div>
+            <span class="project-toggle-icon" aria-hidden="true">+</span>
           </div>
           <div class="project-details">
             <div class="project-block">
@@ -874,6 +1026,52 @@
         localStorage.setItem('theme', 'dark');
         themeToggleText.textContent = 'Light Mode';
       }
+    });
+
+    // Mobile Navigation Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('nav a');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      });
+    });
+
+    // Collapsible Projects Accordion
+    const projectCards = document.querySelectorAll('.project-card');
+    
+    // Auto-collapse projects on mobile viewports on load
+    const checkViewportAndCollapse = () => {
+      const isMobile = window.innerWidth <= 600;
+      projectCards.forEach(card => {
+        if (isMobile) {
+          card.classList.add('collapsed');
+        } else {
+          card.classList.remove('collapsed');
+        }
+      });
+    };
+
+    // Initialize
+    checkViewportAndCollapse();
+    // Listen for resize
+    window.addEventListener('resize', checkViewportAndCollapse);
+
+    projectCards.forEach(card => {
+      const header = card.querySelector('.project-header');
+      header.addEventListener('click', () => {
+        card.classList.toggle('collapsed');
+      });
     });
   </script>
 </body>
